@@ -4,6 +4,7 @@ namespace Tartan\IranianSms;
 
 use Tartan\IranianSms\Adapter\MehrAfzar;
 use Tartan\IranianSms\Adapter\KaveNegar;
+use Tartan\IranianSms\Adapter\FarazSms;
 
 class Factory {
 
@@ -24,6 +25,10 @@ class Factory {
 		case 'kavenegar':
 			# code...
 			return new KaveNegar();
+			break;
+		case 'farazsms':
+			# code...
+			return new FarazSms();
 			break;
 
 		default:

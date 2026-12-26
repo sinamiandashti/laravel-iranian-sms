@@ -12,5 +12,11 @@ return [
 		'gateway' => env('IRANIANSMS_KAVENEGAR_GATEWAY','http://api.kavenegar.com/v1/%s/%s/%s.json/'),
 		'api_key' => env('IRANIANSMS_KAVENEGAR_APIKEY','test'),
 		'sender' => env('IRANIANSMS_KAVENEGAR_SENDER','test'),
+	],
+	'farazsms' => [
+		'gateway' => env('IRANIANSMS_FARAZSMS_GATEWAY','https://api.farazsms.com'),
+		'api_key' => env('IRANIANSMS_FARAZSMS_APIKEY','test'),
+		'line_number' => env('IRANIANSMS_FARAZSMS_LINE_NUMBER','test'),
+		'number_format' => env('IRANIANSMS_FARAZSMS_NUMBER_FORMAT','english'),
 	]
 ];

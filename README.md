@@ -32,6 +32,12 @@ php artisan vendor:publish --tag=config
     //using kavenegar adapter
     resolve('iranian_sms')->make('kavenegar')->send('0912xxxxxxx','test2x');
 
+    //using farazsms adapter (https://farazsms.com)
+    resolve('iranian_sms')->make('farazsms')->send('0912xxxxxxx','test2x');
+
+    //using farazsms pattern / OTP SMS
+    resolve('iranian_sms')->make('farazsms')->sendPattern('0912xxxxxxx','pattern-code',['var1' => 'value']);
+
 
     //using Facede
     use IranianSms;
@@ -44,6 +50,9 @@ php artisan vendor:publish --tag=config
 ### available adapters
 	* mehrafzar
 	* kavenegar
+	* farazsms
+
+Faraz SMS REST API documentation: [https://docs.farazsms.com](https://docs.farazsms.com)
 
 
 
@@ -64,6 +73,12 @@ return [
 		'gateway' => env('IRANIANSMS_KAVENEGAR_GATEWAY','http://api.kavenegar.com/v1/%s/%s/%s.json/'),
 		'api_key' => env('IRANIANSMS_KAVENEGAR_APIKEY','test'),
 		'sender' => env('IRANIANSMS_KAVENEGAR_SENDER','test'),
+	],
+	'farazsms' => [
+		'gateway' => env('IRANIANSMS_FARAZSMS_GATEWAY','https://api.farazsms.com'),
+		'api_key' => env('IRANIANSMS_FARAZSMS_APIKEY','test'),
+		'line_number' => env('IRANIANSMS_FARAZSMS_LINE_NUMBER','test'),
+		'number_format' => env('IRANIANSMS_FARAZSMS_NUMBER_FORMAT','english'),
 	]
 ];
 ```
